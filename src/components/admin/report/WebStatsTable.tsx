@@ -14,6 +14,9 @@ interface WebStatsTableProps {
 export default function WebStatsTable({ propertyId, monthlyStat, settings, isSavingImage, handleInlineStatChange }: WebStatsTableProps) {
   const totalViews = (monthlyStat?.living_insider_views || 0) + (monthlyStat?.ddproperty_views || 0) + (monthlyStat?.propertyhub_views || 0)
   const totalLeads = (monthlyStat?.living_insider_leads || 0) + (monthlyStat?.ddproperty_leads || 0) + (monthlyStat?.propertyhub_leads || 0)
+  const hasLivingInsiderData = (monthlyStat?.living_insider_views || 0) > 0 || (monthlyStat?.living_insider_leads || 0) > 0
+  const hasDdpropertyData = (monthlyStat?.ddproperty_views || 0) > 0 || (monthlyStat?.ddproperty_leads || 0) > 0
+  const hasPropertyhubData = (monthlyStat?.propertyhub_views || 0) > 0 || (monthlyStat?.propertyhub_leads || 0) > 0
 
   return (
     <div className="col-span-5 border border-gray-200 rounded-xl overflow-hidden bg-white flex flex-col">
@@ -40,7 +43,7 @@ export default function WebStatsTable({ propertyId, monthlyStat, settings, isSav
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b">
+            {(!isSavingImage || hasLivingInsiderData) && <tr className="border-b">
               <td className="py-3 font-medium text-blue-600 h-[60px]">
                 <div className="w-full h-full flex items-center justify-center gap-2">
                   {settings?.livingInsiderLogoUrl ? (
@@ -75,8 +78,8 @@ export default function WebStatsTable({ propertyId, monthlyStat, settings, isSav
                   />
                 )}
               </td>
-            </tr>
-            <tr className="border-b">
+            </tr>}
+            {(!isSavingImage || hasDdpropertyData) && <tr className="border-b">
               <td className="py-3 font-medium text-red-500 h-[60px]">
                 <div className="w-full h-full flex items-center justify-center gap-2">
                   {settings?.ddpropertyLogoUrl ? (
@@ -111,8 +114,8 @@ export default function WebStatsTable({ propertyId, monthlyStat, settings, isSav
                   />
                 )}
               </td>
-            </tr>
-            <tr className="border-b">
+            </tr>}
+            {(!isSavingImage || hasPropertyhubData) && <tr className="border-b">
               <td className="py-3 font-medium text-blue-400 h-[60px]">
                 <div className="w-full h-full flex items-center justify-center gap-2">
                   {settings?.propertyhubLogoUrl ? (
@@ -147,7 +150,7 @@ export default function WebStatsTable({ propertyId, monthlyStat, settings, isSav
                   />
                 )}
               </td>
-            </tr>
+            </tr>}
           </tbody>
           <tfoot>
             <tr className="bg-forest-50/50 font-bold text-forest-800">
