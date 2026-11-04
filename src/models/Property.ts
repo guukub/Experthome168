@@ -34,6 +34,8 @@ const propertySchema = new mongoose.Schema({
   images: [{ type: String }],
   negotiable_price: { type: Number },
   appraisal_price: { type: Number },
+  consignment_tax_mode: { type: String, enum: ['stamp', 'specific'], default: 'stamp' },
+  consignment_commission_rate: { type: Number, enum: [3, 4], default: 3 },
   listing_date: { type: String },
   contract_date: { type: String },
   marketing_stats: {

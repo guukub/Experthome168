@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, Plus, Download, Printer } from 'lucide-react'
+import { ArrowLeft, Plus, Download, Printer, FileText } from 'lucide-react'
 import { Property, PropertyLead, PropertyMonthlyStat } from '@/types/property'
 import { getPropertyByIdAction, getPropertyLeadsAction, savePropertyLeadAction, deletePropertyLeadAction, getSettingsAction, getMonthlyStatAction, saveMonthlyStatAction, getAllMonthlyStatsAction } from '@/app/actions'
 import html2canvas from 'html2canvas'
@@ -262,6 +262,13 @@ export default function PropertyReportPage() {
             >
               <Printer size={18} />
               <span className="hidden sm:inline">พิมพ์รายงาน</span>
+            </button>
+            <button
+              onClick={() => router.push(`/admin/properties/${propertyId}/consignment`)}
+              className="flex items-center gap-1 md:gap-2 bg-[#205d2c] hover:bg-[#174921] text-white px-3 md:px-4 py-2 rounded-lg text-sm md:text-base font-bold transition-colors shadow-sm"
+            >
+              <FileText size={18} />
+              <span className="hidden sm:inline">ใบสรุปฝากขาย</span>
             </button>
           </div>
         </div>

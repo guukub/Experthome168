@@ -45,6 +45,8 @@ export interface Property {
   images: string[]
   negotiable_price?: number
   appraisal_price?: number
+  consignment_tax_mode?: 'stamp' | 'specific'
+  consignment_commission_rate?: 3 | 4
   listing_date?: string
   contract_date?: string
   marketing_stats?: {

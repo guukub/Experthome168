@@ -94,6 +94,19 @@ export async function savePropertyPriceChangesAction(id: string, priceChanges: a
   revalidatePath('/', 'layout')
 }
 
+export async function savePropertyConsignmentSettingsAction(
+  id: string,
+  settings: {
+    appraisal_price?: number
+    consignment_tax_mode: 'stamp' | 'specific'
+    consignment_commission_rate: 3 | 4
+  }
+) {
+  await connectToDatabase()
+  await PropertyModel.findByIdAndUpdate(id, settings)
+  revalidatePath(`/admin/properties/${id}/consignment`)
+}
+
 export async function togglePropertyVisibleAction(id: string) {
   await connectToDatabase()
   const prop = await PropertyModel.findById(id)
