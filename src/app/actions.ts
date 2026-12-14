@@ -99,6 +99,7 @@ export async function savePropertyConsignmentSettingsAction(
   settings: {
     appraisal_price?: number
     consignment_tax_mode: 'stamp' | 'specific'
+    consignment_transfer_fee_rate: 0.01 | 2
     consignment_commission_rate: 3 | 4
   }
 ) {

@@ -46,6 +46,7 @@ export interface Property {
   negotiable_price?: number
   appraisal_price?: number
   consignment_tax_mode?: 'stamp' | 'specific'
+  consignment_transfer_fee_rate?: 0.01 | 2
   consignment_commission_rate?: 3 | 4
   listing_date?: string
   contract_date?: string
